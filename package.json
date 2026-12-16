@@ -1,0 +1,13 @@
+{
+  "name": "toeic",
+  "private": true,
+  "description": "토익 오답노트 — 다시 보고 싶은 문제를 올리고 다시 푸는 사이트",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "memo": "node scripts/memo.mjs",
+    "index": "python -I scripts/gen_index.py",
+    "test": "python -I -m unittest discover -s tests -p \"test_*.py\" && node --test tests/logic.test.mjs tests/store.test.mjs"
+  }
+}
