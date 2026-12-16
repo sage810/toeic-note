@@ -70,7 +70,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## 프로젝트 규칙
 
-토익 Part 5 오답노트 사이트다(주소: https://sage810.github.io/toeic/). 다시 보고 싶은 문제를 올려 두고, 목록에서 골라 다시 푼다. 빌드 없이 파일을 그대로 올리는 정적 사이트이고, 색·글꼴·테두리는 english-grammar 사이트와 같다(`.design/style-lock.md`).
+토익 Part 5 오답노트 사이트다(주소: https://sage810.github.io/toeic-note/). 다시 보고 싶은 문제를 올려 두고, 목록에서 골라 다시 푼다. 빌드 없이 파일을 그대로 올리는 정적 사이트이고, 색·글꼴·테두리는 english-grammar 사이트와 같다(`.design/style-lock.md`).
 용어: **LC / RC** › **Part**(지금은 Part 5 만) › **묶음**(문법 5개 + 어휘) › **단원**(1~16) › **주제**(`단원.순번`, 예: 1.13). 어휘는 묶음 하나뿐이고 단원·주제가 없다. 문제 번호는 `q0001` 처럼 올린 순서다.
 
 ### 화면 규칙 (바꾸려면 사용자에게 먼저 묻는다)
@@ -141,7 +141,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - 커밋 메시지는 **한글**로 작성한다.
 - 형식: 첫 줄에 `요약: 핵심 내용`을 쓰고, 필요하면 한 줄 띄운 뒤 상세 설명을 쓴다.
   - 예: `CLAUDE.md 추가: Karpathy 코딩 가이드라인 적용`
-- push 하면 GitHub Pages(https://sage810.github.io/toeic/)에 자동으로 올라간다. push 는 요청할 때만.
+- push 하면 GitHub Pages(https://sage810.github.io/toeic-note/)에 자동으로 올라간다. push 는 요청할 때만.
 
 ### 피드백 모드 (수정 요청 메모)
 

@@ -5,7 +5,7 @@ english-grammar 의 style-lock 에서 색·글꼴·테두리 값을 옮긴 것�
 ## 배포 방식
 
 - 방식: GitHub Pages (GitHub Actions `.github/workflows/pages.yml` 이 사이트 파일만 복사해 배포, 빌드 없음)
-- 주소: https://sage810.github.io/toeic/
+- 주소: https://sage810.github.io/toeic-note/
 - 미리보기: `npm run serve` (http://127.0.0.1:8092/)
 
 ## 목적·사용 방식

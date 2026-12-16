@@ -1,6 +1,6 @@
 # main 에 push 하면 사이트를 GitHub Pages 에 자동으로 올린다.
 # 저장소 Settings → Pages → Build and deployment → Source 가 "GitHub Actions" 여야 한다.
-# 주소: https://sage810.github.io/toeic/
+# 주소: https://sage810.github.io/toeic-note/
 name: 사이트 배포 (GitHub Pages)
 
 on:

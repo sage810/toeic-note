@@ -15,7 +15,7 @@
   if (!on) return;
 
   // ── 이 페이지 이름 ──
-  var pageId = (location.pathname.replace(/\/index\.html$/, '/').replace(/^\/toeic/, '') || '/');
+  var pageId = (location.pathname.replace(/\/index\.html$/, '/').replace(/^\/toeic-note/, '') || '/');
   try { var qid = new URLSearchParams(location.search).get('id'); if (qid) pageId += '?id=' + qid; } catch (e) {}
   var pageTitle = String(document.title || '').replace(/\s+/g, ' ').trim();
   var STORE = 'toeic-memo-items:' + pageId;

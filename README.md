@@ -2,7 +2,7 @@
 
 다시 보고 싶은 토익 Part 5 문제를 올려 두고, 목록에서 골라 다시 푸는 정적 사이트.
 
-주소: https://sage810.github.io/toeic/
+주소: https://sage810.github.io/toeic-note/
 
 ## 쓰는 법
 
