@@ -24,7 +24,7 @@ function resume(marks) {
 function rowHtml(row, marks) {
   const squares = row.ids.map((id, i) => {
     const label = markLabel(marks[id]);
-    return `<a class="${marks[id] ?? ''}" href="q/?id=${id}" title="${label}" aria-label="${toHtml(row.name)} 문제 ${i + 1} · ${label}"></a>`;
+    return `<a class="${marks[id] ?? ''}" href="q/?id=${id}" title="${label}" aria-label="${toHtml(row.name.replace(/ 문제$/, ''))} 문제 ${i + 1} · ${label}"></a>`;
   }).join('');
   return `<div class="row"><a class="row-link" href="q/?id=${startOf(row, marks)}"><span class="no">${toHtml(row.no)}</span><span class="name">${toHtml(row.name)}</span></a><span class="sq">${squares}</span></div>`;
 }
