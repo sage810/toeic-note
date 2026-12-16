@@ -86,10 +86,13 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 1. 문제를 읽는다. 사진은 읽기만 하고 저장소에 저장하지 않는다.
 2. **같은 포인트, 같은 함정을 가진 새 문장으로 다시 쓴다.** 보기도 새로 만든다. 원문은 파일에 남기지 않는다.
-3. 정답 찾는 과정(2~4단계)과 tip 을 쓴다. `note` 는 사용자의 한마디를 바탕으로 쓰고, 사용자가 말하지 않은 이유를 지어내지 않는다. 한마디가 없으면 비운다. 사용자가 맞힌 문제면 `mine` 을 비운다.
-4. 분류를 정한다(주제 번호 또는 어휘).
+   - 이유: 이 저장소와 사이트는 공개이고, 교재의 문제 글과 사진은 저작권이 있다. 단어 몇 개만 바꾼 것은 안 되고, 같은 문법·어휘 포인트를 묻는 새 문장이어야 한다.
+   - 원문은 `q`·`options` 뿐 아니라 `note`·`steps`·`tip`·커밋 메시지에도 넣지 않는다. 사용자가 원문 그대로 올려 달라고 하면 이유를 알리고 새 문장으로 바꿔 올린다.
+3. 정답 찾는 과정(2~4단계)과 tip 을 쓴다. `note` 는 사용자의 한마디를 바탕으로 쓰고, 사용자가 말하지 않은 이유를 지어내지 않는다. 한마디가 없으면 `note` 칸을 넣지 않는다. 사용자가 맞힌 문제면 `mine` 칸을 넣지 않는다(`null` 이나 `""` 로 두면 검사에서 떨어진다).
+   - 문제 파일과 커밋 메시지는 공개되므로 `note` 에는 문법·어휘에서 무엇이 헷갈렸는지만 적는다. 사용자의 개인 사정(그날의 상태, 생활, 건강 같은 것)은 사용자가 말했더라도 적지 않는다.
+4. 분류를 정한다(주제 번호 또는 어휘). 주제 번호는 `scripts/topics.json` 에 적혀 있지 않다. 단원의 `no` + `.` + 그 단원 `topics` 배열에서의 순번(1부터)이다(예: 단원 1 의 13번째 주제는 `1.13`).
 5. **바꿔 쓴 문제와 분류를 한 번에 보여 주고 확인을 받는다.** 사용자가 정답을 말하지 않았고 정답에 확신이 없으면 이때 묻는다. 확인을 받기 전에는 파일을 만들지 않는다.
-6. 확인을 받으면 `questions/qNNNN.json` 을 만들고, `npm run index` 로 `assets/questions.js` 를 다시 만들고, 미리보기로 확인하고 커밋한다. 새 번호는 `questions/` 의 가장 큰 번호 + 1 이다.
+6. 확인을 받으면 `questions/qNNNN.json` 을 만들고, `npm run index` 로 `assets/questions.js` 를 다시 만들고, 미리보기로 확인하고 커밋한다. 새 번호는 **지금까지 쓴 적 있는 가장 큰 번호 + 1** 이고, 지운 번호는 다시 쓰지 않는다(풀이 표시가 브라우저에 문제 번호로 저장되어, 번호를 다시 쓰면 새 문제에 예전 표시가 붙는다). `git log --all --name-only --format= -- questions/ | sort -u` 와 `questions/` 폴더를 함께 보고 가장 큰 번호를 찾는다. `npm run index` 뒤에는 `assets/questions.js` 에서 그 문제가 들어간 줄의 이름이 뜻한 주제와 같은지 다시 본다.
 7. push 는 사용자가 요청할 때만 한다.
 
 파일 칸(JSON):
@@ -108,9 +111,18 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 | `note` | 사용자의 한마디를 바탕으로 쓴 글(왜 틀렸는지, 무엇이 헷갈렸는지) | 아니오 |
 | `tip` | 한두 줄 | 예 |
 
+- 검사기(`npm run index`)가 보는 규칙: `mine` 은 `answer` 와 달라야 한다 / `options` 는 빈 글이 아닌 것 정확히 4개 / `added` 는 실제 있는 날짜.
 - 글 안에서는 `**굵게**` 만 쓴다. 다른 서식은 넣지 않는다.
 - 사용자는 "틀린 문제"가 아니라 "다시 보고 싶은 문제"를 올린다. 맞혔지만 헷갈린 문제도 올릴 수 있으므로 `mine` 과 `note` 는 없어도 된다.
 - Part 5 가 아닌 문제(LC, Part 6 · 7)를 받으면: 아직 만들지 않았다고 알리고, 지금 그 Part 를 설계해 붙일지 묻는다.
+
+### 예시 문제
+
+- 지금 있는 `q0001`~`q0004` 는 화면 확인용 예시다. 첫 진짜 문제를 올릴 때 예시를 지울지 사용자에게 묻는다. 지우든 말든 새 문제는 `q0005` 부터다.
+
+### 문제 지우기
+
+- 파일(`questions/qNNNN.json`)을 지우고 `npm run index` 를 돌린다. 그 번호는 다시 쓰지 않는다.
 
 ### 문제 고치기
 
@@ -120,6 +132,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 - GitHub 의 english-grammar 저장소에서 최신 `scripts/index-data.json` 을 읽어 `scripts/topics.json` 을 다시 만든다(어휘 묶음은 유지).
 - 옮기는 규칙: 묶음은 `id`·`name`·`accent`·`tint` 만 그대로 두고 `areas` 를 `units` 로 바꾼다. 단원은 `no`·`name` 만 두고 `items` 를 `topics` 로 바꾸되 각 주제는 `items[].t` 글자만 넣는다(`sub`·`desc`·`star`·`lc`·`d` 는 버린다). 어휘 묶음(`id: "vocab"`, `name: "어휘"`, `accent: "#fbd3b6"`, `tint: "#fdeee2"`, `units: []`)은 마지막에 그대로 둔다.
+- 덮어쓰기 전에 예전 `topics.json` 과 새 것을 주제 이름으로 견주어, 번호가 달라진 주제를 먼저 찾는다(번호가 바뀌어도 예전 번호가 다른 주제를 가리키며 그대로 유효해서 검사가 통과하기 때문이다).
 - 번호가 바뀐 주제에 달린 문제는 `topic` 을 새 번호로 옮긴다. 어느 주제가 어디로 갔는지 확실하지 않으면 사용자에게 묻는다.
 - 끝나면 `npm run index` 와 `npm test`.
 
@@ -132,7 +145,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ### 피드백 모드 (수정 요청 메모)
 
-- **"피드백 모드"** 또는 **"메모 켜줘"** → `npm run memo` 를 실행해 켠다. 문제 번호를 말하면 `npm run memo -- q0012`(그 문제 화면), Part 탭을 말하면 `npm run memo -- rc5`(`lc1`~`rc7`).
+- **"피드백 모드"** 또는 **"메모 켜줘"** → `npm run memo` 를 실행해 켠다. 문제 번호를 말하면 `npm run memo -- q0012`(그 문제 화면), Part 탭을 말하면 `npm run memo -- rc5`(`lc1`~`lc4`, `rc5`~`rc7`).
   끝나면 열린 주소 한 줄과 쓰는 법(글 드래그 또는 🎯 요소 고르기 → 📝 메모 → 요청 적기 → 📤 보내기 → "피드백 처리해줘")을 알린다.
 - **"피드백 처리해줘"** → `.claude/feedback.md` 의 `[ ]` 항목을 `docs/feedback-mode.md` 4절 순서대로 처리한다(최소 diff, 끝나면 `[x]` + 한 줄).
 - **세션 시작 때 `.claude/feedback.md` 에 `[ ]` 항목이 있으면 먼저 알린다.**

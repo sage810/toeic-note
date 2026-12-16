@@ -59,6 +59,15 @@ node_modules/
 .claude/pending-changes.log
 
 
-# ── 설계·계획 문서와 시안 (개인 정보가 있어 올리지 않음) ──
+# ── 작업 문서 — 올리지 않음 ──
 docs/superpowers/
 .superpowers/
+
+# ── 사진 (문제 원문 사진은 저장소에 올리지 않는다. 사이트는 그림을 쓰지 않음) ──
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.webp
+*.gif
+*.bmp
