@@ -1,0 +1,79 @@
+@font-face{font-family:'CookieRun';font-weight:400;src:url(../fonts/CookieRun-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'CookieRun';font-weight:700;src:url(../fonts/CookieRun-700.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'CookieRun';font-weight:900;src:url(../fonts/CookieRun-900.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Maplestory';font-weight:300;src:url(../fonts/Maplestory-300.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Maplestory';font-weight:700;src:url(../fonts/Maplestory-700.woff2) format('woff2');font-display:swap}
+
+:root{--ink:#4b3b6b;--paper:#fffdf7;--page:#e7e3f7;--grid:#d8d2ee;--soft:#fffaee;--muted:#5f4f86;--line:rgba(75,59,107,.16);--sh:rgba(75,59,107,.18);--focus:#d9488f;
+  --bundle:#a9dce4;--bundle-soft:#e3f3f6;--ok:#cdeee0;--no:#fbd9e7;--tip:#fdeeb5}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 64px;color:var(--ink);font-family:'Maplestory','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:300;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
+  background-color:var(--page);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* 창: 목록 760px, 문제 640px(.win.quiz), 가운데 */
+.win{max-width:760px;margin:0 auto;background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--sh);overflow:hidden}
+.win.quiz{max-width:640px}
+.titlebar{background:linear-gradient(90deg,#f9cade,#d6c4f5 55%,#c4d8f7);border-bottom:3px solid var(--ink);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:'CookieRun';font-weight:700;font-size:14px}
+.titlebar a{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;text-decoration:none;white-space:nowrap}
+.body{padding:16px}
+
+/* 문제 화면 */
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.tag{font-family:'CookieRun';font-weight:700;font-size:14px;background:var(--bundle-soft);border:2px solid var(--ink);border-radius:999px;padding:2px 12px}
+.dots{display:flex;gap:6px;align-items:center;font-family:'CookieRun';font-size:13px;color:var(--muted)}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
+.dots i.on{background:var(--ink)}
+.q{font-size:18px;line-height:1.65;margin:0 0 16px}
+.blank{display:inline-block;min-width:74px;border-bottom:3px solid var(--ink);text-align:center;font-weight:700;vertical-align:baseline}
+.opts{display:grid;gap:10px;margin-bottom:4px}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;width:100%;text-align:left;background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-size:17px;box-shadow:3px 3px 0 var(--sh)}
+.opt:hover:not(:disabled){background:var(--soft);transform:translate(-1px,-1px)}
+.opt .l{font-family:'CookieRun';font-weight:700;font-size:15px;width:30px;height:30px;flex:none;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--soft)}
+.opt .m{margin-left:auto;font-family:'CookieRun';font-weight:700;font-size:13px;white-space:nowrap}
+.opt:disabled{cursor:default;box-shadow:none}
+.opt.ok{background:var(--ok)}
+.opt.no{background:var(--no)}
+.opt.dim{opacity:.55}
+.res{margin-top:16px}
+.verdict{font-family:'CookieRun';font-weight:900;font-size:20px;border:3px solid var(--ink);border-radius:12px;padding:8px 14px;margin-bottom:14px}
+.verdict.ok{background:var(--ok)}
+.verdict.no{background:var(--no)}
+.box{margin-bottom:12px}
+.box h3{font-family:'CookieRun';font-weight:700;font-size:16px;margin:0 0 6px}
+.box ol{margin:0;padding-left:22px;font-size:15.5px}
+.box ol li{margin-bottom:4px}
+.box p{margin:0;font-size:15.5px}
+.box.mine{background:var(--no);border-radius:12px;padding:10px 14px;border:2px solid var(--line)}
+.box.mine h3{margin:0}
+.box.mine p{margin-top:6px}
+.box.tip{background:var(--tip);border-radius:12px;padding:10px 14px;border:2px solid var(--line)}
+.nav{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;font-family:'CookieRun';font-weight:700;font-size:16px;text-decoration:none;background:var(--paper);border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--sh)}
+.btn.main{background:var(--bundle)}
+.btn:hover{transform:translate(-1px,-1px)}
+
+/* 목록 화면(Task 5 가 이어서 다듬는다) */
+.go{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;background:var(--bundle);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--sh);padding:8px 16px;margin-bottom:18px}
+.go:hover,.row:hover{transform:translate(-1px,-1px)}
+.go .ic{font-size:22px}
+.go b{display:block;font-family:'CookieRun';font-weight:900;font-size:18px;line-height:1.2}
+.go small{font-size:13px}
+.seg{display:inline-flex;background:var(--paper);border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--sh);padding:2px;gap:2px}
+.seg button{font-family:'CookieRun';font-weight:700;font-size:15px;border:2px solid transparent;background:none;border-radius:999px;padding:3px 14px;min-height:36px}
+.seg button.on{background:var(--bundle);border-color:var(--ink)}
+.titlebar .seg{box-shadow:none}
+.tabs{margin-bottom:16px}
+.bundle{font-family:'CookieRun';font-weight:700;font-size:13px;color:var(--muted);margin:14px 0 6px 2px}
+.unit{border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--sh);margin-bottom:14px;overflow:hidden}
+.unit .uh{padding:7px 12px;font-family:'CookieRun';font-weight:700;font-size:17px;border-bottom:2px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;background:none;border:0;text-align:left;padding:4px 12px;font-size:15.5px}
+.row:hover{background:var(--soft)}
+.row .n{font-family:'CookieRun';font-weight:700;font-size:13px;color:var(--muted);width:34px;flex:none}
+.row .t{flex:1}
+.sq{display:inline-flex;gap:4px;flex:none}
+.sq i{width:14px;height:14px;border-radius:4px;border:2px dashed #8b7cb8;background:var(--paper)}
+.sq i.ok{border:2px solid var(--ink);background:var(--ok)}
+.sq i.no{border:2px solid var(--ink);background:var(--no)}
