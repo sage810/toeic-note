@@ -1,0 +1,22 @@
+{
+  "id": "q0002",
+  "part": 5,
+  "topic": "1.9",
+  "added": "2026-12-16",
+  "q": "Ms. Tanaka gave a ------- presentation at the annual conference.",
+  "options": [
+    "impress",
+    "impressively",
+    "impressive",
+    "impression"
+  ],
+  "answer": 2,
+  "mine": 1,
+  "steps": [
+    "빈칸 앞은 관사 a, 뒤는 명사 presentation 이에요.",
+    "관사와 명사 사이는 명사를 꾸미는 **형용사** 자리예요.",
+    "보기에서 형용사는 **impressive** 예요."
+  ],
+  "note": "-ly 가 붙으면 뭔가 꾸미는 말이라고만 생각해서 impressively 를 골랐어요. 부사는 명사를 꾸미지 못해요.",
+  "tip": "a/the + [빈칸] + 명사 → 형용사."
+}

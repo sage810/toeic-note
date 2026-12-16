@@ -1,0 +1,21 @@
+{
+  "id": "q0004",
+  "part": 5,
+  "topic": "vocab",
+  "added": "2026-12-16",
+  "q": "Please ------- the attached form and return it by Friday.",
+  "options": [
+    "complete",
+    "compete",
+    "compose",
+    "comply"
+  ],
+  "answer": 0,
+  "steps": [
+    "빈칸 뒤 목적어가 the attached form(첨부한 서류)이에요.",
+    "서류의 빈칸을 채워 **작성하다**는 complete a form 이에요.",
+    "compete(경쟁하다), compose(글·곡을 짓다), comply(따르다, 뒤에 with)는 뜻이 맞지 않아요."
+  ],
+  "note": "complete 와 compose 가 헷갈렸어요. compose 는 글이나 음악을 짓는 것이고, 서류를 작성하는 건 complete 예요.",
+  "tip": "form · survey · application 앞에는 complete."
+}

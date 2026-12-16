@@ -1,0 +1,22 @@
+{
+  "id": "q0001",
+  "part": 5,
+  "topic": "1.13",
+  "added": "2026-12-16",
+  "q": "The marketing team reviewed the proposal ------- before sending it to the client.",
+  "options": [
+    "careful",
+    "carefully",
+    "care",
+    "carefulness"
+  ],
+  "answer": 1,
+  "mine": 0,
+  "steps": [
+    "문장 뼈대를 찾아요: The marketing team(주어) reviewed(동사) the proposal(목적어). 이미 완성된 문장이에요.",
+    "완성된 문장에 덧붙는 말은 없어도 되는 말, 곧 **부사** 자리예요.",
+    "보기에서 부사는 -ly 가 붙은 **carefully** 하나예요."
+  ],
+  "note": "빈칸 앞에 명사 proposal 이 있어서 형용사 careful 을 골랐어요. 그런데 형용사는 명사 **앞**에서 꾸며요. 명사 뒤이고 문장이 이미 완성됐으면 부사예요.",
+  "tip": "빈칸을 가리고 읽어도 문장이 완성되면 부사."
+}

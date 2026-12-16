@@ -1,0 +1,21 @@
+{
+  "id": "q0003",
+  "part": 5,
+  "topic": "1.1",
+  "added": "2026-12-16",
+  "q": "The ------- of the new software was delayed by two weeks.",
+  "options": [
+    "install",
+    "installed",
+    "installation",
+    "installs"
+  ],
+  "answer": 2,
+  "mine": 1,
+  "steps": [
+    "빈칸 앞은 관사 The, 뒤는 전치사 of 예요.",
+    "관사 뒤, 전치사 앞은 **명사** 자리예요.",
+    "보기에서 명사는 -tion 으로 끝나는 **installation** 이에요."
+  ],
+  "tip": "the + [빈칸] + of → 명사."
+}
