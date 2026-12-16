@@ -11,6 +11,7 @@ body{margin:0;padding:24px 16px 64px;color:var(--ink);font-family:'Maplestory','
   background-color:var(--page);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
+strong{font-weight:700}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 /* 창: 목록 760px, 문제 640px(.win.quiz), 가운데 */
