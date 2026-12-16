@@ -56,25 +56,27 @@ strong{font-weight:700}
 .btn.main{background:var(--bundle)}
 .btn:hover{transform:translate(-1px,-1px)}
 
-/* 목록 화면(Task 5 가 이어서 다듬는다) */
-.go{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;background:var(--bundle);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--sh);padding:8px 16px;margin-bottom:18px}
-.go:hover,.row:hover{transform:translate(-1px,-1px)}
+/* 목록 화면 */
+.go{display:flex;align-items:center;gap:12px;min-height:60px;text-decoration:none;background:var(--bundle);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--sh);padding:8px 16px;margin-bottom:18px}
+.go:hover{transform:translate(-1px,-1px)}
 .go .ic{font-size:22px}
 .go b{display:block;font-family:'CookieRun';font-weight:900;font-size:18px;line-height:1.2}
 .go small{font-size:13px}
 .seg{display:inline-flex;background:var(--paper);border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--sh);padding:2px;gap:2px}
-.seg button{font-family:'CookieRun';font-weight:700;font-size:15px;border:2px solid transparent;background:none;border-radius:999px;padding:3px 14px;min-height:36px}
-.seg button.on{background:var(--bundle);border-color:var(--ink)}
+.seg a,.titlebar .seg a{display:inline-flex;align-items:center;min-height:36px;font-family:'CookieRun';font-weight:700;font-size:15px;border:2px solid transparent;background:none;border-radius:999px;padding:3px 14px;text-decoration:none}
+.seg a.on,.titlebar .seg a.on{background:var(--bundle);border-color:var(--ink)}
 .titlebar .seg{box-shadow:none}
 .tabs{margin-bottom:16px}
+.empty{margin:14px 2px;color:var(--muted)}
 .bundle{font-family:'CookieRun';font-weight:700;font-size:13px;color:var(--muted);margin:14px 0 6px 2px}
 .unit{border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--sh);margin-bottom:14px;overflow:hidden}
-.unit .uh{padding:7px 12px;font-family:'CookieRun';font-weight:700;font-size:17px;border-bottom:2px solid var(--line)}
-.row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;background:none;border:0;text-align:left;padding:4px 12px;font-size:15.5px}
+.unit-head{padding:7px 12px;font-family:'CookieRun';font-weight:700;font-size:17px;border-bottom:2px solid var(--line)}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:44px;padding:4px 12px;font-size:15.5px}
 .row:hover{background:var(--soft)}
-.row .n{font-family:'CookieRun';font-weight:700;font-size:13px;color:var(--muted);width:34px;flex:none}
-.row .t{flex:1}
-.sq{display:inline-flex;gap:4px;flex:none}
-.sq i{width:14px;height:14px;border-radius:4px;border:2px dashed #8b7cb8;background:var(--paper)}
-.sq i.ok{border:2px solid var(--ink);background:var(--ok)}
-.sq i.no{border:2px solid var(--ink);background:var(--no)}
+.row-link{display:flex;align-items:center;gap:10px;flex:1 1 160px;min-height:36px;text-decoration:none}
+.row .no{font-family:'CookieRun';font-weight:700;font-size:13px;color:var(--muted);width:34px;flex:none}
+.row .name{flex:1}
+.sq{display:inline-flex;flex-wrap:wrap;gap:4px;flex:none;max-width:100%}
+.sq a{width:18px;height:18px;border-radius:4px;border:2px dashed #8b7cb8;background:var(--paper)}
+.sq a.ok{border:2px solid var(--ink);background:var(--ok)}
+.sq a.no{border:2px solid var(--ink);background:var(--no)}
