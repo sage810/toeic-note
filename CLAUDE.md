@@ -119,6 +119,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ### 목차 맞추기 ("목차 맞춰줘")
 
 - GitHub 의 english-grammar 저장소에서 최신 `scripts/index-data.json` 을 읽어 `scripts/topics.json` 을 다시 만든다(어휘 묶음은 유지).
+- 옮기는 규칙: 묶음은 `id`·`name`·`accent`·`tint` 만 그대로 두고 `areas` 를 `units` 로 바꾼다. 단원은 `no`·`name` 만 두고 `items` 를 `topics` 로 바꾸되 각 주제는 `items[].t` 글자만 넣는다(`sub`·`desc`·`star`·`lc`·`d` 는 버린다). 어휘 묶음(`id: "vocab"`, `name: "어휘"`, `accent: "#fbd3b6"`, `tint: "#fdeee2"`, `units: []`)은 마지막에 그대로 둔다.
 - 번호가 바뀐 주제에 달린 문제는 `topic` 을 새 번호로 옮긴다. 어느 주제가 어디로 갔는지 확실하지 않으면 사용자에게 묻는다.
 - 끝나면 `npm run index` 와 `npm test`.
 
