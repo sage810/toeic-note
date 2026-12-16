@@ -105,6 +105,7 @@ class GenIndexTest(unittest.TestCase):
             (dict(id='q0002'), 'id 가 파일 이름과 달라요'),
             (dict(part=6), 'part 는 5 여야 해요'),
             (dict(topic='99.1'), 'topic "99.1" 가 목차에 없어요'),
+            (dict(topic=['1.13']), "topic \"['1.13']\" 가 목차에 없어요"),
             (dict(q=''), 'q 칸이 없거나 비어 있어요'),
             (dict(options=['a', 'b', 'c']), 'options 는 보기 4개여야 해요'),
             (dict(answer=4), 'answer 는 0~3 이어야 해요'),
@@ -129,6 +130,14 @@ class GenIndexTest(unittest.TestCase):
         self.assertIn('questions/q0002.json', err)
         self.assertIn('JSON 으로 읽을 수 없어요', err)
         self.assertEqual((self.root / 'assets' / 'questions.js').read_text(encoding='utf-8'), before)
+
+    def test_committed_questions_js_is_up_to_date(self):
+        # 문제나 목차를 고치고 npm run index 를 잊으면 사이트가 예전 내용을 보여 주므로, 저장소의 실제 파일로 다시 만들어 견준다.
+        shutil.copytree(HERE.parent / 'questions', self.root / 'questions')
+        self.assertEqual(run(self.root), 0)
+        fresh = (self.root / 'assets' / 'questions.js').read_text(encoding='utf-8')
+        committed = (HERE.parent / 'assets' / 'questions.js').read_text(encoding='utf-8')
+        self.assertEqual(fresh, committed, 'assets/questions.js 가 오래됐어요. npm run index 를 돌리세요.')
 
 
 if __name__ == '__main__':

@@ -39,7 +39,7 @@ def check(q, stem, topic_ids):
         errs.append('id 가 파일 이름과 달라요')
     if q.get('part') != 5 or not _is_int(q.get('part')):
         errs.append('part 는 5 여야 해요')
-    if q.get('topic') not in topic_ids:
+    if not isinstance(q.get('topic'), str) or q['topic'] not in topic_ids:
         errs.append(f'topic "{q.get("topic")}" 가 목차에 없어요')
     for k in ('q', 'tip'):
         if not _text(q.get(k)):

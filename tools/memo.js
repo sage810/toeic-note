@@ -6,7 +6,7 @@
  * english-grammar 의 tools/memo.js 를 옮긴 것. 위치는 문제 화면이면 '경로 › 주제 › 문제 번호', 첫 화면이면 'LC/RC › Part'로 적음. */
 (function () {
   'use strict';
-  var FLAG = 'ct-memo-on';
+  var FLAG = 'toeic-memo-on';
   var q = '';
   try { q = new URLSearchParams(location.search).get('memo') || ''; } catch (e) {}
   try { if (q === '1') localStorage.setItem(FLAG, '1'); else if (q === '0') localStorage.removeItem(FLAG); } catch (e) {}

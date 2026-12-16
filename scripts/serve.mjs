@@ -49,6 +49,10 @@ function entries(text, page) {
   }).filter((e) => e.open && (!page || e.page === page));
 }
 
+const isLocal = (h) => h === '127.0.0.1' || h === 'localhost' || TS_IPS.includes(h)
+  || h === HOSTNAME || (h.startsWith(HOSTNAME + '.') && h.endsWith('.ts.net'));
+const hostOk = (req) => isLocal((req.headers.host || '').replace(/:\d+$/, ''));
+
 // '//' 처럼 이상한 주소도 서버가 멈추지 않게 base 에 이어 붙여 해석한다
 const parseUrl = (u) => { try { return new URL('http://x' + (u.startsWith('/') ? u : '/' + u)); } catch { return null; } };
 
@@ -59,11 +63,9 @@ function feedback(req, res) {
   const json = (code, obj) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(obj)); };
   // 다른 웹사이트가 이 PC 의 미리보기 서버로 글을 끼워 넣지 못하게 한다(feedback.md 는 Claude 가 수정 지시로 읽는다):
   // 주소는 127.0.0.1·localhost·이 PC 의 Tailscale 주소(IP·MagicDNS 이름)로만, Origin 이 붙으면 같은 곳만, 쓰기는 JSON 으로만.
-  const isLocal = (h) => h === '127.0.0.1' || h === 'localhost' || TS_IPS.includes(h)
-    || h === HOSTNAME || (h.startsWith(HOSTNAME + '.') && h.endsWith('.ts.net'));
   let sameOrigin = true;
   if (req.headers.origin) { try { const o = new URL(req.headers.origin); sameOrigin = isLocal(o.hostname) && o.host === req.headers.host; } catch { sameOrigin = false; } }
-  if (!isLocal((req.headers.host || '').replace(/:\d+$/, '')) || !sameOrigin) { json(403, { ok: false, error: '이 PC 미리보기 화면에서만 쓸 수 있어요.' }); return true; }
+  if (!hostOk(req) || !sameOrigin) { json(403, { ok: false, error: '이 PC 미리보기 화면에서만 쓸 수 있어요.' }); return true; }
   if (req.method !== 'GET' && !/^application\/json\b/i.test(req.headers['content-type'] || '')) { json(415, { ok: false, error: 'JSON 으로만 보낼 수 있어요.' }); return true; }
   if (req.method === 'GET') {
     const text = read();
@@ -102,14 +104,17 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
   '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ico': 'image/x-icon' };
 function onRequest(req, res) {
   if (feedback(req, res)) return;
+  if (!hostOk(req)) { res.writeHead(403); res.end(); return; }
   let p;
   try { p = decodeURIComponent(parseUrl(req.url).pathname); } catch { res.writeHead(400); res.end(); return; }
+  if (p.includes('\\')) { res.writeHead(404); res.end(); return; }
   if (p.endsWith('/')) p += 'index.html';
-  const segs = p.split('/').filter(Boolean);
-  const f = path.join(ROOT, ...segs);
+  const f = path.resolve(ROOT, ...p.split('/').filter(Boolean));
+  // 다시 계산한 최종 경로로 허용 폴더를 검사한다(path.join 이 정리한 뒤의 모습을 봐야 우회가 막힌다)
+  const segs = path.relative(ROOT, f).split(path.sep);
   const allowed = (segs.length === 1 && segs[0] === 'index.html') || (segs.length > 1 && ['fonts', 'tools', 'assets', 'q'].includes(segs[0]));
-  const blocked = !allowed || segs.some((s) => s.startsWith('.'));
-  if (blocked || !f.startsWith(ROOT + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
+  const blocked = !allowed || segs[0] === '..' || segs.some((s) => s.startsWith('.'));
+  if (blocked || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'content-type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
   fs.createReadStream(f).pipe(res);
 }

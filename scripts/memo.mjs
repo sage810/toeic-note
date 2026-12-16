@@ -32,7 +32,8 @@ if (!(await up())) {
 const url = `${base}${pagePath}${pagePath.includes('?') ? '&' : '?'}memo=1${hash}`;
 const page = await (await fetch(base + pagePath)).text();
 if (!page.includes('tools/memo.js')) console.log('△ 이 화면에 메모 기능이 없어요. index.html · q/index.html 에 tools/memo.js 가 붙어 있는지 확인하세요.');
-if (process.platform === 'win32') spawn('cmd', ['/c', 'start', '""', url], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+// cmd 는 주소 안의 & 를 명령 구분자로 읽으므로 ^& 로 넘긴다
+if (process.platform === 'win32') spawn('cmd', ['/c', 'start', '""', url.replace(/&/g, '^&')], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
 console.log(`✔ 메모 켰어요${started ? ' (미리보기 서버도 새로 켬)' : ''}: ${url}`);
 const ts = Object.values(os.networkInterfaces()).flat()
   .filter((a) => a && a.family === 'IPv4' && /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(a.address)).map((a) => a.address);
